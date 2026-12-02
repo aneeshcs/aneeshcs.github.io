@@ -1,0 +1,13 @@
+# Talks listed on the unlisted /ppts/ page (layouts/ppts/list.html), newest first by date.
+# Each deck lives in static/ppts/<slug>/; make its cover with scripts/ppt_cover.py.
+# Optional keys: subtitle, video (URL), abstract.
+
+- slug: heiland-2026
+  title: Learning to Predict Atmospheric Rivers and Greenland Melt with AI
+  subtitle: From observations to prediction, process insight and projections
+  event: Carl A. Heiland Lecture
+  venue: Department of Geophysics, Colorado School of Mines
+  date: 2026-12-02
+  cover: /ppts/heiland-2026/cover.webp
+  slides: /ppts/heiland-2026/
+  pdf: /ppts/heiland-2026/Heiland_Lecture_2026_slides.pdf
