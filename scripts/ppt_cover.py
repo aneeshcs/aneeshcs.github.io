@@ -1,4 +1,4 @@
-"""Render the title slide (page 1) of a talk PDF to a WebP cover for /ppts/.
+"""Render the title slide (page 1) of a talk PDF to a cover image for /ppts/ (.webp or .jpg).
 
 Usage:
     uvx --from pymupdf --with pillow python scripts/ppt_cover.py <slides.pdf> <cover.webp> [--width 1600]
@@ -22,7 +22,10 @@ def render_cover(pdf: Path, out: Path, width: int = 1600, page: int = 0) -> tupl
         pix = p.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
     img = Image.open(io.BytesIO(pix.tobytes("png")))
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out, "WEBP", quality=85, method=6)
+    if out.suffix.lower() in (".jpg", ".jpeg"):  # JPEG for link-preview (Open Graph) images
+        img.save(out, "JPEG", quality=88, optimize=True, progressive=True)
+    else:
+        img.save(out, "WEBP", quality=85, method=6)
     return img.size
 
 

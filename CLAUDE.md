@@ -69,6 +69,12 @@ uvx --from pymupdf --with pillow python scripts/ppt_cover.py \
   static/ppts/<slug>/<slides>.pdf static/ppts/<slug>/cover.webp
 ```
 
+- Link previews (Open Graph): render `og.jpg` the same way with `--width 1200` (JPEG, since
+  not every unfurler accepts WebP) and add `og:*`/`twitter:*` meta tags to the deck's
+  `index.html` (see `static/ppts/heiland-2026/index.html`). `content/ppts/featured.jpg` is
+  the preview image for `/ppts/` itself; copy the newest talk's `og.jpg` over it.
+- QR code to the deck for the closing slide (black on white, SVG):
+  `uvx --from segno python -I -c "import segno; segno.make('<deck URL>', error='m').save('qr_slides.svg', scale=10, border=2)"`
 - Slidev builds embed speaker notes (visible via `#/presenter`); strip them first if they
   should not be public.
 
