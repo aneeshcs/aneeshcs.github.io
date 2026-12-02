@@ -1,0 +1,132 @@
+{{ define "main" }}
+{{- /* Unlisted talk-slides index. Cards come from data/talks.yaml, newest first, grouped by year. */ -}}
+<style>
+.ppt-wrap {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+  min-height: 70vh;
+  background: linear-gradient(160deg, #0f2744 0%, #0e3d5c 50%, #082f45 100%);
+  color: #e2e8f0;
+  padding: 3.5rem 1rem 5rem;
+  font-family: "Inter var", "Inter", system-ui, sans-serif;
+}
+.ppt-inner { max-width: 1080px; margin: 0 auto; }
+
+.ppt-hero { text-align: center; margin-bottom: 3rem; }
+.ppt-hero h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0 0 0.75rem;
+}
+.ppt-hero p { color: #94a3b8; line-height: 1.7; max-width: 560px; margin: 0 auto; }
+.ppt-hero kbd {
+  font: 0.8em ui-monospace, monospace;
+  padding: 0.05em 0.4em;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  color: #e2e8f0;
+}
+
+.ppt-year {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem 0 1.25rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.ppt-year::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.12); }
+
+.ppt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 1.75rem;
+}
+
+.ppt-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ppt-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(207,184,124,0.55);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+}
+
+/* 16:9 frame so covers of any source size line up */
+.ppt-cover { display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.ppt-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+.ppt-card:hover .ppt-cover img { transform: scale(1.02); }
+
+.ppt-body { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.1rem 1.25rem 1.25rem; flex: 1; }
+.ppt-title { font-size: 1.12rem; font-weight: 700; line-height: 1.35; color: #fff; margin: 0; }
+.ppt-title a { color: inherit; text-decoration: none; }
+.ppt-title a:hover { text-decoration: underline; text-decoration-color: #cfb87c; }
+.ppt-event { color: #cfb87c; font-size: 0.9rem; font-weight: 600; margin: 0; }
+.ppt-meta { color: #94a3b8; font-size: 0.85rem; line-height: 1.5; margin: 0; }
+
+.ppt-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.75rem; }
+.ppt-btn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ppt-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.45); }
+.ppt-btn--primary { background: #cfb87c; border-color: #cfb87c; color: #111; }
+.ppt-btn--primary:hover { background: #dcc89a; border-color: #dcc89a; }
+</style>
+
+<div class="ppt-wrap" data-pagefind-ignore="all">
+  <div class="ppt-inner">
+    <header class="ppt-hero">
+      <h1>{{ .Title }}</h1>
+      <p>Slides from recent talks. Decks open in the browser: <kbd>→</kbd> or <kbd>space</kbd>
+      to advance, <kbd>o</kbd> for an overview of all slides.</p>
+    </header>
+
+    {{- $talks := sort (hugo.Data.talks | default slice) "date" "desc" }}
+    {{- $year := "" }}
+    {{- range $i, $t := $talks }}
+      {{- $y := (time $t.date).Format "2006" }}
+      {{- if ne $y $year }}
+        {{- if $year }}</div>{{ end }}
+        <div class="ppt-year">{{ $y }}</div>
+        <div class="ppt-grid">
+        {{- $year = $y }}
+      {{- end }}
+      <article class="ppt-card">
+        <a class="ppt-cover" href="{{ $t.slides }}" aria-hidden="true" tabindex="-1">
+          <img src="{{ $t.cover }}" alt="Title slide: {{ $t.title }}" loading="lazy" decoding="async" width="1600" height="900">
+        </a>
+        <div class="ppt-body">
+          <h2 class="ppt-title"><a href="{{ $t.slides }}">{{ $t.title }}</a></h2>
+          <p class="ppt-event">{{ $t.event }}</p>
+          <p class="ppt-meta">{{ with $t.venue }}{{ . }} · {{ end }}{{ (time $t.date).Format "2 January 2006" }}</p>
+          <div class="ppt-actions">
+            <a class="ppt-btn ppt-btn--primary" href="{{ $t.slides }}">View slides →</a>
+            {{- with $t.pdf }}<a class="ppt-btn" href="{{ . }}">PDF</a>{{ end }}
+            {{- with $t.video }}<a class="ppt-btn" href="{{ . }}">Video</a>{{ end }}
+          </div>
+        </div>
+      </article>
+    {{- end }}
+    {{- if $year }}</div>{{ end }}
+  </div>
+</div>
+{{ end }}
