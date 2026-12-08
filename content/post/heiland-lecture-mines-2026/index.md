@@ -29,6 +29,6 @@ The work presented is a collaboration with Isaac Davis, Ellen Davenport, Sean He
 
 ## Acknowledgements
 
-Many thanks to **Colin Beyers** and **Prof. Bia Villas Boas** for the invitation and for being excellent hosts during the visit, and to the Department of Geophysics for its warm welcome.
+Many thanks to **Colin Beyers** and **Prof. Bia Villas Bôas** for the invitation and for being excellent hosts during the visit, and to the Department of Geophysics for its warm welcome.
 
 **Slides**: [view in the browser](/ppts/heiland-2026/) · [PDF](/ppts/heiland-2026/Heiland_Lecture_2026_slides.pdf)
